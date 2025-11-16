@@ -1,0 +1,49 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<nav class="nav">
+    <div class="brand">AI Medical Reports</div>
+    <div class="links">
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h2>Patient Reports</h2>
+
+    <table class="records">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Image</th>
+                <th>Prediction</th>
+                <th>Probability</th>
+                <th>Report</th>
+                <th>Download</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in records %}
+                <tr>
+                    <td>{{ r.id }}</td>
+                    <td>{{ r.filename }}</td>
+                    <td>{{ r.prediction }}</td>
+                    <td>{{ r.prob }}</td>
+                    <td>{{ r.report[:80] }}{% if r.report|length > 80 %}...{% endif %}</td>
+                    <td>
+                        <a href="{{ url_for('download_report', rec_id=r.id) }}">PDF</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
